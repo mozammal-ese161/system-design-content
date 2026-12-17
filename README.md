@@ -24,7 +24,7 @@ tools/                script length check, Excalidraw validator, PPTX builder/ch
 ## Checks
 
 ```
-python3 -m unittest discover tools
+.venv/bin/python -m unittest discover tools   # after: python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
 python3 tools/check_script.py <script.md> --min-words 1800 --max-words 3300
 cd dart_samples && fvm dart test && fvm dart analyze
 ```
