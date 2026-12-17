@@ -122,6 +122,10 @@ Let me connect this to SOLID. Strategy supports the open and closed principle, b
 
 Before we finish, let me list four common mistakes. First, putting state that belongs to the order inside a strategy. A strategy should only calculate. It should not remember the last order. Second, strategies that are secretly coupled. If one strategy needs to know which other strategy is active, the design is wrong. Third, a strategy interface with many methods. If your interface has six methods, and each strategy uses only two, split it. That is the interface segregation principle. Fourth, using a Boolean flag together with the pattern, like isFreeDelivery, to pick the strategy inside the strategy. If you see that, you moved the if statement, you did not remove it. Keep the choice in one place, outside the strategies.
 
+Finally, a word about naming. Name a strategy after what it does, not after where it is used. FlatFee is a good name. CheckoutFee is not, because it says nothing about the rule. A good name lets a teammate read the line where the strategy is created, and understand the business rule without opening the class. In a code review, a clear name is often the first sign that the pattern was applied well.
+
+One more design question to keep in mind: who creates the strategy? In our demo, we create it by hand in the main function. In a real app, it might come from the user settings, from a remote config, or from the restaurant that the user selected. That is why the next episode, about factories, fits so well.
+
 ## 6. Recap and practice (19:00–21:00)
 
 [ON SCREEN: summary slide]
@@ -129,6 +133,8 @@ Before we finish, let me list four common mistakes. First, putting state that be
 Let us recap. The problem: a growing if and else that must change for every new rule. The solution: put each rule in its own class behind one interface, and let the context hold the strategy. The parts are the strategy interface, the concrete strategies, and the context. In Dart, a plain function can also be a strategy. And use it when you expect variants, not for two simple branches.
 
 Now a small exercise for you. Add a new rule: a rush hour surcharge, which adds 20 taka between 6 and 9 in the evening. Write the new class, write one test first, and check that you did not need to change Checkout. If you did not touch the old code, you did it right.
+
+A small hint for the exercise. The surcharge depends on the time of day, but our OrderSummary has no time field. You have two honest options. Add a placedAt field to OrderSummary, or give your strategy a clock function that it can call. The second option is easier to test, because in a test you pass a fake clock that returns any time you like. Think about which one you prefer, and why. Both are good answers, and this thinking is exactly what design is.
 
 In the next episode, we continue with the Factory pattern, which helps us create the right strategy.
 

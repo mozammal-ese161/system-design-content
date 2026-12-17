@@ -43,26 +43,30 @@ def label(id, x, y, value, size=20):
     return text(id, x, y, max(40, len(value) * size * 0.55), size * 1.3, value, size, align="left")
 
 
-def arrow(id, from_id, to_id, dashed=False):
-    """Arrow bound to two shapes. Geometry is filled in by scene()."""
+def arrow(id, from_id, to_id, dashed=False, end="arrow", start=None):
+    """Arrow bound to two shapes. Geometry is filled in by scene().
+
+    UML heads: end="triangle_outline" (inheritance/implementation),
+    start="diamond" (composition), start="diamond_outline" (aggregation).
+    """
     a = _base(id, "arrow", 0, 0, 0, 0)
     a.update({
         "points": [[0, 0], [0, 0]], "lastCommittedPoint": None,
         "startBinding": {"elementId": from_id, "focus": 0, "gap": 4},
         "endBinding": {"elementId": to_id, "focus": 0, "gap": 4},
-        "startArrowhead": None, "endArrowhead": "arrow",
+        "startArrowhead": start, "endArrowhead": end,
         "strokeStyle": "dashed" if dashed else "solid",
     })
     return a
 
 
-def free_arrow(id, x1, y1, x2, y2, dashed=False):
+def free_arrow(id, x1, y1, x2, y2, dashed=False, end="arrow", start=None):
     """Arrow not bound to any shape (used for sequence-diagram messages)."""
     a = _base(id, "arrow", x1, y1, abs(x2 - x1), abs(y2 - y1))
     a.update({
         "points": [[0, 0], [x2 - x1, y2 - y1]], "lastCommittedPoint": None,
         "startBinding": None, "endBinding": None,
-        "startArrowhead": None, "endArrowhead": "arrow",
+        "startArrowhead": start, "endArrowhead": end,
         "strokeStyle": "dashed" if dashed else "solid",
     })
     return a

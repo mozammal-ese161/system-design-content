@@ -519,7 +519,7 @@
     "gap": 4
    },
    "startArrowhead": null,
-   "endArrowhead": "arrow"
+   "endArrowhead": "triangle_outline"
   },
   {
    "id": "a2",
@@ -569,7 +569,7 @@
     "gap": 4
    },
    "startArrowhead": null,
-   "endArrowhead": "arrow"
+   "endArrowhead": "triangle_outline"
   },
   {
    "id": "a3",
@@ -619,7 +619,7 @@
     "gap": 4
    },
    "startArrowhead": null,
-   "endArrowhead": "arrow"
+   "endArrowhead": "triangle_outline"
   },
   {
    "id": "t0",

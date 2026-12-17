@@ -3,6 +3,7 @@
 build/
 
 # FVM Version Cache
-.fvm/.superpowers/
+.fvm/
+.superpowers/
 .venv/
 __pycache__/

@@ -17,8 +17,8 @@ def structure():
     els += rect("c1", 20, 470, 260, 80, f"FlatFee\n+ feeFor(order)", "#b2f2bb")
     els += rect("c2", 320, 470, 260, 80, f"DistanceFee\n+ feeFor(order)", "#b2f2bb")
     els += rect("c3", 620, 470, 280, 80, f"FreeAboveAmount\n+ feeFor(order)", "#b2f2bb")
-    els += [arrow("a0", "ctx", "iface"), arrow("a1", "c1", "iface", True),
-            arrow("a2", "c2", "iface", True), arrow("a3", "c3", "iface", True)]
+    els += [arrow("a0", "ctx", "iface")] + [
+        arrow(f"a{i}", f"c{i}", "iface", True, end="triangle_outline") for i in (1, 2, 3)]
     els += [label("t0", 460, 215, "holds one", 16), label("t1", 130, 400, "implements", 16),
             label("t3", 700, 400, "implements", 16)]
     return scene(els)
@@ -36,7 +36,8 @@ def before_after():
     els += rect("n2", 820, 210, 200, 60, "DistanceFee", "#b2f2bb")
     els += rect("n3", 820, 300, 200, 60, "FreeAboveAmount", "#b2f2bb")
     els += rect("n4", 820, 390, 200, 60, "NEW rule = new class", "#fff3bf")
-    els += [arrow("x0", "ctx", "iface"), arrow("x1", "n2", "iface", True), arrow("x2", "n3", "iface", True)]
+    els += [arrow("x0", "ctx", "iface")] + [
+        arrow(f"x{i}", f"n{i}", "iface", True, end="triangle_outline") for i in (1, 2, 3)]
     return scene(els)
 
 

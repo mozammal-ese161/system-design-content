@@ -19,8 +19,10 @@ def class_diagram():
                 f"OrderItem\n{RULE}\n+ name, unitPrice\n+ quantity\n+ subtotal: double", "#ffec99")
     els += rect("gateway", 340, 340, 300, 110, f"<<interface>>\nPaymentGateway\n{RULE}\n+ charge(amount): bool", "#ffd8a8")
     els += rect("card", 340, 540, 300, 90, f"CardGateway\n{RULE}\n+ charge(amount): bool", "#ffc9c9")
-    els += [arrow("r1", "order", "customer"), arrow("r2", "order", "item"),
-            arrow("r3", "order", "gateway", dashed=True), arrow("r4", "card", "gateway", dashed=True)]
+    els += [arrow("r1", "order", "customer"),
+            arrow("r2", "order", "item", start="diamond", end=None),  # composition
+            arrow("r3", "order", "gateway", dashed=True),  # dependency
+            arrow("r4", "card", "gateway", dashed=True, end="triangle_outline")]  # implements
     els += [label("l1", 270, 110, "placed by", 16), label("l2", 655, 110, "owns 1..*", 16),
             label("l3", 480, 280, "uses (dependency)", 16), label("l4", 480, 480, "implements", 16)]
     return scene(els)
@@ -38,7 +40,7 @@ def sequence_diagram():
             ("repo", "cubit", "Order (paid)", True), ("cubit", "page", "emit(success)", True)]
     y = 180
     for i, (a, b, text, dashed) in enumerate(msgs):
-        els.append(free_arrow(f"m{i}", xs[a], y, xs[b], y, dashed))
+        els.append(free_arrow(f"m{i}", xs[a], y, xs[b], y, dashed, end="arrow" if dashed else "triangle"))
         els.append(label(f"m{i}_t", min(xs[a], xs[b]) + 20, y - 28, text, 16))
         y += 60
     els.append(label("alt", 20, 580, "alt: if the gateway declines, the cubit emits failure instead", 18))
@@ -55,10 +57,16 @@ def relationships():
         ("Implementation", "B fulfils the interface A. implements", "#d0bfff"),
         ("Dependency", "A uses B briefly (parameter). dashed arrow", "#ffc9c9"),
     ]
+    glyphs = [  # (dashed, start head, end head) drawn between name and description
+        (False, None, "arrow"), (False, "diamond_outline", None), (False, "diamond", None),
+        (False, None, "triangle_outline"), (True, None, "triangle_outline"), (True, None, "arrow"),
+    ]
     for i, (name, desc, color) in enumerate(rows):
         y = 80 + i * 90
+        dashed, start, end = glyphs[i]
         els += rect(f"n{i}", 20, y, 220, 70, name, color)
-        els += rect(f"d{i}", 280, y, 620, 70, desc, "#f8f9fa")
+        els.append(free_arrow(f"g{i}", 330, y + 35, 250, y + 35, dashed, end=end, start=start))
+        els += rect(f"d{i}", 350, y, 550, 70, desc, "#f8f9fa")
     return scene(els)
 
 

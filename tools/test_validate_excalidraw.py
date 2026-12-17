@@ -56,6 +56,16 @@ class ValidateTest(unittest.TestCase):
         three = rect("b", 0, 0, 100, 100, "x\ny\nz")[1]["height"]
         self.assertGreater(three, one)
 
+    def test_arrow_heads_can_be_set_for_uml(self):
+        a = arrow("a", "x", "y", end="triangle_outline", start="diamond")
+        self.assertEqual(a["endArrowhead"], "triangle_outline")
+        self.assertEqual(a["startArrowhead"], "diamond")
+
+    def test_free_arrow_heads_can_be_set(self):
+        a = free_arrow("a", 0, 0, 10, 0, end=None, start="diamond_outline")
+        self.assertIsNone(a["endArrowhead"])
+        self.assertEqual(a["startArrowhead"], "diamond_outline")
+
 
 if __name__ == "__main__":
     unittest.main()

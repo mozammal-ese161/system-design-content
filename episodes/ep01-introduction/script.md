@@ -142,6 +142,10 @@ Here is the key idea. The patterns are not magic. Every pattern is just a name f
 
 [ON SCREEN: roadmap with the 15 episodes grouped in four stages]
 
+Before you start, a quick word about what you need. You should know basic Dart: classes, constructors, null safety, and a little async code. You should have built at least a small Flutter app, so that words like widget and cubit are not new. You do not need any design background. We build that from zero. For tools, you need the Dart SDK and any editor. For diagrams, we use Excalidraw, which is free and runs in the browser, and every episode comes with its diagram files, so you can open them and change them yourself.
+
+If some word in this list is unfamiliar, do not worry. We explain every new term when it first appears.
+
 ## 8. How to follow this series (19:30–21:00)
 
 [ON SCREEN: slide "How to follow along"]
