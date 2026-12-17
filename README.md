@@ -16,7 +16,7 @@ tools/                script length check, Excalidraw validator, PPTX builder/ch
 
 | # | Episode | Status |
 |---|---------|--------|
-| 1 | Introduction to System Design | pilot, planned |
+| 1 | Introduction to System Design | pilot, drafted |
 | 4 | UML: class and sequence diagrams | pilot, planned |
 | 8 | Strategy pattern | pilot, planned |
 | others | see `episodes/README.md` | not started |
