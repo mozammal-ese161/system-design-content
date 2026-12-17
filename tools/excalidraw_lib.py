@@ -33,7 +33,8 @@ def rect(id, x, y, w, h, label, fill="#a5d8ff"):
     r.update({"backgroundColor": fill, "roundness": {"type": 3}})
     t_id = id + "_t"
     r["boundElements"] = [{"id": t_id, "type": "text"}]
-    t = text(t_id, x + 8, y + h / 2 - 12, w - 16, 25, label, container=id)
+    th = 25 * (label.count("\n") + 1)
+    t = text(t_id, x + 8, y + h / 2 - th / 2, w - 16, th, label, container=id)
     return [r, t]
 
 
@@ -55,10 +56,29 @@ def arrow(id, from_id, to_id, dashed=False):
     return a
 
 
+def free_arrow(id, x1, y1, x2, y2, dashed=False):
+    """Arrow not bound to any shape (used for sequence-diagram messages)."""
+    a = _base(id, "arrow", x1, y1, abs(x2 - x1), abs(y2 - y1))
+    a.update({
+        "points": [[0, 0], [x2 - x1, y2 - y1]], "lastCommittedPoint": None,
+        "startBinding": None, "endBinding": None,
+        "startArrowhead": None, "endArrowhead": "arrow",
+        "strokeStyle": "dashed" if dashed else "solid",
+    })
+    return a
+
+
+def line(id, x1, y1, x2, y2, dashed=True):
+    """Plain line (lifelines)."""
+    a = free_arrow(id, x1, y1, x2, y2, dashed)
+    a["type"], a["endArrowhead"] = "line", None
+    return a
+
+
 def _place_arrows(elements):
     shapes = {e["id"]: e for e in elements if e["type"] == "rectangle"}
     for e in elements:
-        if e["type"] != "arrow":
+        if e["type"] != "arrow" or not e["startBinding"]:
             continue
         s = shapes.get(e["startBinding"]["elementId"])
         t = shapes.get(e["endBinding"]["elementId"])

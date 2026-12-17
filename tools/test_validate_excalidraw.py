@@ -2,7 +2,7 @@ import json, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from excalidraw_lib import arrow, rect, scene  # noqa: E402
+from excalidraw_lib import arrow, free_arrow, rect, scene  # noqa: E402
 
 TOOL = Path(__file__).parent / "validate_excalidraw.py"
 
@@ -45,6 +45,16 @@ class ValidateTest(unittest.TestCase):
         self.assertEqual([e["type"] for e in els], ["rectangle", "text"])
         self.assertEqual(els[1]["containerId"], "a")
         self.assertEqual(els[1]["text"], "Hello")
+
+    def test_free_arrow_needs_no_shapes(self):
+        doc = scene([free_arrow("m1", 0, 100, 200, 100)])
+        self.assertEqual(validate(doc).returncode, 0)
+        self.assertEqual(doc["elements"][0]["points"], [[0, 0], [200, 0]])
+
+    def test_multiline_label_makes_taller_text(self):
+        one = rect("a", 0, 0, 100, 100, "x")[1]["height"]
+        three = rect("b", 0, 0, 100, 100, "x\ny\nz")[1]["height"]
+        self.assertGreater(three, one)
 
 
 if __name__ == "__main__":
